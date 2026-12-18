@@ -1,0 +1,6 @@
+# LoRA-/Modell-Dateien nicht ins Repo – stattdessen im README verlinken
+*.safetensors
+*.ckpt
+*.pt
+*.bin
+.DS_Store
