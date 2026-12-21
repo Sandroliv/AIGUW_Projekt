@@ -62,7 +62,7 @@ adfgadgsdfg style: A tiny white human figure stands beneath a massive glowing or
 |---|---|---|
 | Basismodell | Z-Image Turbo | FLUX.1 |
 | Tool | Ostris AI Toolkit | Ostris AI Toolkit |
-| Hardware | NVIDIA-Blackwell-GPU über die Mediadock-Abteilung | NVIDIA-Blackwell-GPU über die Mediadock-Abteilung |
+| Hardware | ADA-GPU über die Mediadock-Abteilung | NVIDIA-Blackwell-GPU über die Mediadock-Abteilung |
 | Steps | 3000 | 3000 |
 | Testbilder | 5 Prompts zu mehreren Zeitpunkten | 5 Prompts, 1024×1024, LoRA-Stärke 1.0, Seeds 42 bis 46 |
 
@@ -76,21 +76,17 @@ adfgadgsdfg style: A tiny white human figure stands beneath a massive glowing or
 
 Die Prompts und was bei jedem herauskam, stehen in Kapitel 1 und 7.
 
-**Hardware für die Workflows:** ComfyUI auf einem internen HSLU-Server (NVIDIA RTX 5000 Ada, 32 GB VRAM), bedient über den Browser. Ich habe keinen Zugriff auf die Festplatte des Servers. Ich kann also keine eigenen Dateien oder Erweiterungen installieren, nur die eingebauten Standard-Nodes nutzen. Diese Einschränkung hat den ganzen Prozess geprägt (siehe Kapitel 4).
 
 ---
 
 ## 4. Iterationen: die Geschichte
 
-```text
-1 LoRA von mir → 2 Skizze + Z-Image → 3 FLUX.2 Klein (Workflow 05) → 4 Glitch als Python-Script → 5 alles mit KI (Workflow 12) → 6 Blinzeln (Workflow 16 und 17) → 7 LoRA vom Feuer-Auge
-```
 
 ### Kapitel 1: Ein LoRA von mir selbst
 
-Im Kurs geht es um das eigene Bildmodell, also habe ich genau damit angefangen: 30 Fotos von mir, ein LoRA auf Z-Image Turbo, 3000 Steps.
+Im Kurs geht es um das eigene Bildmodell. Ein Ziel hatte ich am Anfang noch nicht, also habe ich es einfach einmal ausprobiert: 30 Fotos von mir, ein LoRA auf Z-Image Turbo, 3000 Steps.
 
-Das beste Ergebnis (Step 2500) sieht mir wirklich ähnlich:
+Das beste Ergebnis (Step 2500) sieht mir einigermassen ähnlich:
 
 ![Bestes Ergebnis aus Training 1: Step 2500, Seed 43](training/bestes-ergebnis.jpg)
 
@@ -263,8 +259,7 @@ Im Raster stehen die Bilder nicht in dieser Reihenfolge. Ich habe sie nach Bildi
 ![Resultat 2: Komposition aus Stufe 1 von Workflow 05](outputs/resultat-2.jpg)
 *Stufe 1 aus Workflow 05: Raum, Figur und Feuer-Auge aus der Skizze. Dieses Bild war der Ausgangspunkt für Workflow 12.*
 
-**Video:** die blinzelnde Pupille im Raum (Workflow 16, die Vorstufe von Workflow 17, ohne Speed-LoRA). Die Pupille zieht sich zusammen und weitet sich, die Glut pulsiert ([`outputs/video-blinzeln.mp4`](outputs/video-blinzeln.mp4)).
-
+**Video:** die blinzelnde Pupille im Raum (Workflow 16, die Vorstufe von Workflow 17, ohne Speed-LoRA). Die Pupille zieht sich zusammen und weitet sich, die Glut pulsiert ([`outputs/video-blinzeln.mp4`](outputs/video-blinzeln.mp4)). Doch leider macht der KI das was ich nicht wollte, die Pupille blinzeln lassen. 
 ![Video aus dem Raum](outputs/video-blinzeln.gif)
 
 **Workflows:** nur die, die in der Geschichte vorkommen. Bedienung in [`workflows/README.md`](workflows/README.md).

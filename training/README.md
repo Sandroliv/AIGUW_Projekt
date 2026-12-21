@@ -2,6 +2,7 @@
 
 ## Training 1: LoRA von mir selbst (abgeschlossen)
 
+- Ein erster Versuch, um das Training auszuprobieren. Ein Ziel hatte ich damals noch nicht.
 - 30 eigene Fotos, Trigger-Wort `draifge456`, Basismodell Z-Image Turbo, 3000 Steps, Ostris AI Toolkit, NVIDIA-Blackwell-GPU über die Mediadock-Abteilung
 - Testbilder zu fünf Prompts über drei Zwischenstände: [`epochen-vergleich.jpg`](epochen-vergleich.jpg)
 - Ergebnis nicht zufriedenstellend. Am nächsten an mich kommt Step 2500, Sample 2, Seed 43: [`bestes-ergebnis.jpg`](bestes-ergebnis.jpg). Weitere gute Testbilder: [`testbilder-lora-ich.jpg`](testbilder-lora-ich.jpg)
