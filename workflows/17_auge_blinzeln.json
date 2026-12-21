@@ -1,0 +1,2180 @@
+{
+ "id": "aiguw-17-auge-blinzeln",
+ "revision": 0,
+ "last_node_id": 217,
+ "last_link_id": 646,
+ "nodes": [
+  {
+   "id": 163,
+   "type": "CreateVideo",
+   "pos": [
+    20,
+    1060
+   ],
+   "size": [
+    270,
+    78
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 40,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 300
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "widget": {
+      "name": "fps"
+     },
+     "link": 400
+    },
+    {
+     "name": "audio",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      307
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CreateVideo",
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65,
+    "ue_properties": {
+     "widget_ue_connectable": {}
+    }
+   },
+   "widgets_values": [
+    16
+   ],
+   "title": "Video bauen"
+  },
+  {
+   "id": 164,
+   "type": "VAEDecode",
+   "pos": [
+    350,
+    1060
+   ],
+   "size": [
+    210,
+    46
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 38,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 301
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 302
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      300
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65,
+    "ue_properties": {
+     "widget_ue_connectable": {}
+    }
+   },
+   "widgets_values": [],
+   "title": "VAE Decode"
+  },
+  {
+   "id": 167,
+   "type": "CLIPLoader",
+   "pos": [
+    680,
+    1060
+   ],
+   "size": [
+    340,
+    110
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "slot_index": 0,
+     "links": [
+      299,
+      317
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader",
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "models": [
+     {
+      "name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "directory": "text_encoders"
+     }
+    ],
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65,
+    "ue_properties": {
+     "widget_ue_connectable": {}
+    }
+   },
+   "widgets_values": [
+    "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+    "wan",
+    "default"
+   ],
+   "title": "Text-Encoder"
+  },
+  {
+   "id": 168,
+   "type": "VAELoader",
+   "pos": [
+    1010,
+    1060
+   ],
+   "size": [
+    344.731689453125,
+    59.98149108886719
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 5,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "slot_index": 0,
+     "links": [
+      302,
+      628,
+      638
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader",
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "models": [
+     {
+      "name": "wan_2.1_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
+      "directory": "vae"
+     }
+    ],
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65,
+    "ue_properties": {
+     "widget_ue_connectable": {}
+    }
+   },
+   "widgets_values": [
+    "wan_2.1_vae.safetensors"
+   ],
+   "title": "VAE"
+  },
+  {
+   "id": 165,
+   "type": "UNETLoader",
+   "pos": [
+    1340,
+    1060
+   ],
+   "size": [
+    320,
+    82
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 6,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      645
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader",
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "models": [
+     {
+      "name": "wan2.2_fun_control_high_noise_14B_fp8_scaled.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_fun_control_high_noise_14B_fp8_scaled.safetensors",
+      "directory": "diffusion_models"
+     }
+    ],
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65,
+    "ue_properties": {
+     "widget_ue_connectable": {}
+    }
+   },
+   "widgets_values": [
+    "wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+    "default"
+   ],
+   "title": "Modell High Noise (wan2.2_i2v_high_noise)"
+  },
+  {
+   "id": 166,
+   "type": "UNETLoader",
+   "pos": [
+    1670,
+    1060
+   ],
+   "size": [
+    320,
+    90
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 7,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      646
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader",
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "models": [
+     {
+      "name": "wan2.2_fun_control_low_noise_14B_fp8_scaled.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_fun_control_low_noise_14B_fp8_scaled.safetensors",
+      "directory": "diffusion_models"
+     }
+    ],
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65,
+    "ue_properties": {
+     "widget_ue_connectable": {}
+    }
+   },
+   "widgets_values": [
+    "wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+    "default"
+   ],
+   "title": "Modell Low Noise (wan2.2_i2v_low_noise)"
+  },
+  {
+   "id": 179,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1180,
+    0
+   ],
+   "size": [
+    420,
+    260
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 317
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      626
+     ]
+    }
+   ],
+   "title": "3 PROMPT",
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65,
+    "ue_properties": {
+     "widget_ue_connectable": {}
+    }
+   },
+   "widgets_values": [
+    "Static camera. The giant fire eye on the wall blinks: glowing eyelids of fire close completely over the eye from top and bottom, then open again. The fiery iris and slit pupil stay the same. The man stands still. Keep the room, colors and lighting exactly as in the reference image."
+   ],
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 171,
+   "type": "GetVideoComponents",
+   "pos": [
+    20,
+    1120
+   ],
+   "size": [
+    185.17734375,
+    66
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 24,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 308
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      506
+     ]
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": null
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "links": [
+      400
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GetVideoComponents",
+    "cnr_id": "comfy-core",
+    "ver": "0.3.49",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65,
+    "ue_properties": {
+     "widget_ue_connectable": {}
+    }
+   },
+   "widgets_values": [],
+   "title": "Video in Einzelbilder"
+  },
+  {
+   "id": 175,
+   "type": "KSamplerAdvanced",
+   "pos": [
+    350,
+    1120
+   ],
+   "size": [
+    300,
+    340
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 36,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 311
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 635
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 636
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 314
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      301
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSamplerAdvanced",
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65,
+    "ue_properties": {
+     "widget_ue_connectable": {}
+    }
+   },
+   "widgets_values": [
+    "disable",
+    0,
+    "fixed",
+    20,
+    3.5,
+    "euler",
+    "simple",
+    10,
+    10000,
+    "disable"
+   ],
+   "title": "Sampler 2 (Details)"
+  },
+  {
+   "id": 169,
+   "type": "KSamplerAdvanced",
+   "pos": [
+    680,
+    1120
+   ],
+   "size": [
+    304.748046875,
+    334
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 34,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 303
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 633
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 634
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 639
+    },
+    {
+     "name": "start_at_step",
+     "type": "INT",
+     "widget": {
+      "name": "start_at_step"
+     },
+     "link": 640
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      314
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSamplerAdvanced",
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65,
+    "ue_properties": {
+     "widget_ue_connectable": {}
+    }
+   },
+   "widgets_values": [
+    "enable",
+    42,
+    "randomize",
+    20,
+    3.5,
+    "euler",
+    "simple",
+    0,
+    10,
+    "enable"
+   ],
+   "title": "Sampler 1 (grobe Bewegung)"
+  },
+  {
+   "id": 176,
+   "type": "ModelSamplingSD3",
+   "pos": [
+    1010,
+    1120
+   ],
+   "size": [
+    210,
+    60
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 26,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 645
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      303
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ModelSamplingSD3",
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65,
+    "ue_properties": {
+     "widget_ue_connectable": {}
+    }
+   },
+   "widgets_values": [
+    5
+   ]
+  },
+  {
+   "id": 177,
+   "type": "ModelSamplingSD3",
+   "pos": [
+    1340,
+    1120
+   ],
+   "size": [
+    210,
+    58
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 27,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 646
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      311
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ModelSamplingSD3",
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65,
+    "ue_properties": {
+     "widget_ue_connectable": {}
+    }
+   },
+   "widgets_values": [
+    5
+   ]
+  },
+  {
+   "id": 170,
+   "type": "SaveVideo",
+   "pos": [
+    1640,
+    0
+   ],
+   "size": [
+    620,
+    560
+   ],
+   "flags": {},
+   "order": 42,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 307
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveVideo",
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65,
+    "ue_properties": {
+     "widget_ue_connectable": {}
+    }
+   },
+   "widgets_values": [
+    "video/17_auge_blinzeln",
+    "auto",
+    "auto"
+   ],
+   "title": "ERGEBNIS"
+  },
+  {
+   "id": 174,
+   "type": "LoadVideo",
+   "pos": [
+    840,
+    0
+   ],
+   "size": [
+    320,
+    470
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      308
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadVideo",
+    "cnr_id": "comfy-core",
+    "ver": "0.3.49",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65,
+    "ue_properties": {
+     "widget_ue_connectable": {}
+    }
+   },
+   "widgets_values": [
+    "bewegungsvideo.mp4",
+    "image"
+   ],
+   "title": "2 BEWEGUNGSVIDEO (Blinzeln in den ersten 3 s)"
+  },
+  {
+   "id": 162,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1670,
+    1120
+   ],
+   "size": [
+    430,
+    110
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 299
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      627
+     ]
+    }
+   ],
+   "title": "Negativ-Prompt",
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core",
+    "ver": "0.3.45",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65,
+    "ue_properties": {
+     "widget_ue_connectable": {}
+    }
+   },
+   "widgets_values": [
+    "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"
+   ],
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 178,
+   "type": "LoadImage",
+   "pos": [
+    440,
+    0
+   ],
+   "size": [
+    380,
+    470
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      501
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 1,
+     "links": [
+      512
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage",
+    "cnr_id": "comfy-core",
+    "ver": "0.3.49",
+    "enableTabs": false,
+    "tabWidth": 65,
+    "tabXOffset": 10,
+    "hasSecondTab": false,
+    "secondTabText": "Send Back",
+    "secondTabOffset": 80,
+    "secondTabWidth": 65,
+    "ue_properties": {
+     "widget_ue_connectable": {}
+    }
+   },
+   "widgets_values": [
+    "referenzbild.png",
+    "image"
+   ],
+   "title": "1 REFERENZBILD (Rechtsklick → Open in MaskEditor → Auge anmalen)"
+  },
+  {
+   "id": 200,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    420,
+    470
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "SO GEHT'S",
+   "properties": {},
+   "widgets_values": [
+    "## 17 – Auge blinzeln lassen\n1. **Referenzbild** laden → Rechtsklick → **Open in MaskEditor** → Auge anmalen → Save.\n2. **Bewegungsvideo** laden (Blinzeln in den ersten 3 s).\n3. **Prompt** anpassen.\n4. **Augen-Video** mit Breite/Höhe und x/y aufs Auge schieben, in der Vorschau prüfen.\n5. **Run** (ca. 5 Min.).\n\nVIDEO-TREUE: zu ruhig → 6, zu menschlich → 4.\nAlles andere liegt eingeklappt in INTERN und muss nicht angefasst werden.\nModelle: wan2.2_i2v_high/low_noise_14B_fp8_scaled (ohne Speed-LoRA, die rauscht auf eurem Server)."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 201,
+   "type": "PrimitiveInt",
+   "title": "Breite",
+   "pos": [
+    20,
+    1180
+   ],
+   "size": [
+    220,
+    82
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      502,
+      507,
+      514,
+      630
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveInt"
+   },
+   "widgets_values": [
+    832,
+    "fixed"
+   ]
+  },
+  {
+   "id": 202,
+   "type": "PrimitiveInt",
+   "title": "Höhe",
+   "pos": [
+    350,
+    1180
+   ],
+   "size": [
+    220,
+    82
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      503,
+      508,
+      515,
+      631
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveInt"
+   },
+   "widgets_values": [
+    432,
+    "fixed"
+   ]
+  },
+  {
+   "id": 203,
+   "type": "PrimitiveInt",
+   "title": "Frames (81 ≈ 5 s)",
+   "pos": [
+    680,
+    1180
+   ],
+   "size": [
+    220,
+    82
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      505,
+      509,
+      632
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveInt"
+   },
+   "widgets_values": [
+    81,
+    "fixed"
+   ]
+  },
+  {
+   "id": 204,
+   "type": "ImageScale",
+   "title": "Referenzbild auf Videogrösse",
+   "pos": [
+    1010,
+    1180
+   ],
+   "size": [
+    300,
+    110
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 501
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "link": 502,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": 503,
+     "widget": {
+      "name": "height"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      504,
+      629
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageScale"
+   },
+   "widgets_values": [
+    "lanczos",
+    832,
+    432,
+    "center"
+   ]
+  },
+  {
+   "id": 205,
+   "type": "RepeatImageBatch",
+   "title": "Referenzbild × Frames",
+   "pos": [
+    1340,
+    1180
+   ],
+   "size": [
+    300,
+    110
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 504
+    },
+    {
+     "name": "amount",
+     "type": "INT",
+     "link": 505,
+     "widget": {
+      "name": "amount"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      517
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RepeatImageBatch"
+   },
+   "widgets_values": [
+    81
+   ]
+  },
+  {
+   "id": 206,
+   "type": "ImageScale",
+   "title": "Augen-Video: Breite / Höhe",
+   "pos": [
+    440,
+    560
+   ],
+   "size": [
+    330,
+    130
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 506
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      511
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageScale"
+   },
+   "widgets_values": [
+    "lanczos",
+    250,
+    130,
+    "disabled"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 207,
+   "type": "EmptyImage",
+   "title": "Leere Fläche",
+   "pos": [
+    1670,
+    1180
+   ],
+   "size": [
+    300,
+    110
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "link": 507,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": 508,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "batch_size",
+     "type": "INT",
+     "link": 509,
+     "widget": {
+      "name": "batch_size"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      510
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptyImage"
+   },
+   "widgets_values": [
+    832,
+    432,
+    81,
+    0
+   ]
+  },
+  {
+   "id": 208,
+   "type": "ImageCompositeMasked",
+   "title": "Augen-Video: Position x / y",
+   "pos": [
+    790,
+    560
+   ],
+   "size": [
+    330,
+    140
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "destination",
+     "type": "IMAGE",
+     "link": 510
+    },
+    {
+     "name": "source",
+     "type": "IMAGE",
+     "link": 511
+    },
+    {
+     "name": "mask",
+     "shape": 7,
+     "type": "MASK",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      518
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageCompositeMasked"
+   },
+   "widgets_values": [
+    290,
+    135,
+    false
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 209,
+   "type": "MaskToImage",
+   "title": "Maske",
+   "pos": [
+    20,
+    1240
+   ],
+   "size": [
+    200,
+    30
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 512
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      513
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MaskToImage"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 210,
+   "type": "ImageScale",
+   "title": "Maske auf Videogrösse",
+   "pos": [
+    350,
+    1240
+   ],
+   "size": [
+    300,
+    110
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 513
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "link": 514,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": 515,
+     "widget": {
+      "name": "height"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      516
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageScale"
+   },
+   "widgets_values": [
+    "bilinear",
+    832,
+    432,
+    "center"
+   ]
+  },
+  {
+   "id": 211,
+   "type": "ImageToMask",
+   "title": "Maske",
+   "pos": [
+    680,
+    1240
+   ],
+   "size": [
+    200,
+    60
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 516
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      519
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageToMask"
+   },
+   "widgets_values": [
+    "red"
+   ]
+  },
+  {
+   "id": 212,
+   "type": "ImageCompositeMasked",
+   "title": "Bewegung nur im Augenbereich",
+   "pos": [
+    1010,
+    1240
+   ],
+   "size": [
+    330,
+    140
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "destination",
+     "type": "IMAGE",
+     "link": 517
+    },
+    {
+     "name": "source",
+     "type": "IMAGE",
+     "link": 518
+    },
+    {
+     "name": "mask",
+     "shape": 7,
+     "type": "MASK",
+     "link": 519
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      520,
+      637
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageCompositeMasked"
+   },
+   "widgets_values": [
+    0,
+    0,
+    false
+   ]
+  },
+  {
+   "id": 213,
+   "type": "PreviewImage",
+   "title": "Vorschau: sitzt das Auge richtig?",
+   "pos": [
+    1140,
+    560
+   ],
+   "size": [
+    460,
+    300
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 520
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 180,
+   "type": "WanImageToVideo",
+   "title": "Bild → Video (Grösse/Länge oben rechts)",
+   "pos": [
+    1340,
+    1240
+   ],
+   "size": [
+    300,
+    230
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 626
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 627
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 628
+    },
+    {
+     "name": "clip_vision_output",
+     "shape": 7,
+     "type": "CLIP_VISION_OUTPUT",
+     "link": null
+    },
+    {
+     "name": "start_image",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 629
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": 630
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": 631
+    },
+    {
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": 632
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      633,
+      635
+     ]
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      634,
+      636
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "WanImageToVideo"
+   },
+   "widgets_values": [
+    832,
+    432,
+    81,
+    1
+   ]
+  },
+  {
+   "id": 214,
+   "type": "VAEEncode",
+   "title": "Steuer-Video → Latent",
+   "pos": [
+    1670,
+    1240
+   ],
+   "size": [
+    220,
+    50
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 637
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 638
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      639
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 215,
+   "type": "PrimitiveInt",
+   "title": "VIDEO-TREUE (0 = nur Prompt, 4 = frei, 5 = Standard, 6 = nah am Video)",
+   "pos": [
+    1180,
+    290
+   ],
+   "size": [
+    420,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      640
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveInt"
+   },
+   "widgets_values": [
+    5,
+    "fixed"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   299,
+   167,
+   0,
+   162,
+   0,
+   "CLIP"
+  ],
+  [
+   300,
+   164,
+   0,
+   163,
+   0,
+   "IMAGE"
+  ],
+  [
+   301,
+   175,
+   0,
+   164,
+   0,
+   "LATENT"
+  ],
+  [
+   302,
+   168,
+   0,
+   164,
+   1,
+   "VAE"
+  ],
+  [
+   303,
+   176,
+   0,
+   169,
+   0,
+   "MODEL"
+  ],
+  [
+   307,
+   163,
+   0,
+   170,
+   0,
+   "VIDEO"
+  ],
+  [
+   308,
+   174,
+   0,
+   171,
+   0,
+   "VIDEO"
+  ],
+  [
+   311,
+   177,
+   0,
+   175,
+   0,
+   "MODEL"
+  ],
+  [
+   314,
+   169,
+   0,
+   175,
+   3,
+   "LATENT"
+  ],
+  [
+   317,
+   167,
+   0,
+   179,
+   0,
+   "CLIP"
+  ],
+  [
+   400,
+   171,
+   2,
+   163,
+   1,
+   "FLOAT"
+  ],
+  [
+   501,
+   178,
+   0,
+   204,
+   0,
+   "IMAGE"
+  ],
+  [
+   502,
+   201,
+   0,
+   204,
+   1,
+   "INT"
+  ],
+  [
+   503,
+   202,
+   0,
+   204,
+   2,
+   "INT"
+  ],
+  [
+   504,
+   204,
+   0,
+   205,
+   0,
+   "IMAGE"
+  ],
+  [
+   505,
+   203,
+   0,
+   205,
+   1,
+   "INT"
+  ],
+  [
+   506,
+   171,
+   0,
+   206,
+   0,
+   "IMAGE"
+  ],
+  [
+   507,
+   201,
+   0,
+   207,
+   0,
+   "INT"
+  ],
+  [
+   508,
+   202,
+   0,
+   207,
+   1,
+   "INT"
+  ],
+  [
+   509,
+   203,
+   0,
+   207,
+   2,
+   "INT"
+  ],
+  [
+   510,
+   207,
+   0,
+   208,
+   0,
+   "IMAGE"
+  ],
+  [
+   511,
+   206,
+   0,
+   208,
+   1,
+   "IMAGE"
+  ],
+  [
+   512,
+   178,
+   1,
+   209,
+   0,
+   "MASK"
+  ],
+  [
+   513,
+   209,
+   0,
+   210,
+   0,
+   "IMAGE"
+  ],
+  [
+   514,
+   201,
+   0,
+   210,
+   1,
+   "INT"
+  ],
+  [
+   515,
+   202,
+   0,
+   210,
+   2,
+   "INT"
+  ],
+  [
+   516,
+   210,
+   0,
+   211,
+   0,
+   "IMAGE"
+  ],
+  [
+   517,
+   205,
+   0,
+   212,
+   0,
+   "IMAGE"
+  ],
+  [
+   518,
+   208,
+   0,
+   212,
+   1,
+   "IMAGE"
+  ],
+  [
+   519,
+   211,
+   0,
+   212,
+   2,
+   "MASK"
+  ],
+  [
+   520,
+   212,
+   0,
+   213,
+   0,
+   "IMAGE"
+  ],
+  [
+   626,
+   179,
+   0,
+   180,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   627,
+   162,
+   0,
+   180,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   628,
+   168,
+   0,
+   180,
+   2,
+   "VAE"
+  ],
+  [
+   629,
+   204,
+   0,
+   180,
+   4,
+   "IMAGE"
+  ],
+  [
+   630,
+   201,
+   0,
+   180,
+   5,
+   "INT"
+  ],
+  [
+   631,
+   202,
+   0,
+   180,
+   6,
+   "INT"
+  ],
+  [
+   632,
+   203,
+   0,
+   180,
+   7,
+   "INT"
+  ],
+  [
+   633,
+   180,
+   0,
+   169,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   634,
+   180,
+   1,
+   169,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   635,
+   180,
+   0,
+   175,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   636,
+   180,
+   1,
+   175,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   637,
+   212,
+   0,
+   214,
+   0,
+   "IMAGE"
+  ],
+  [
+   638,
+   168,
+   0,
+   214,
+   1,
+   "VAE"
+  ],
+  [
+   639,
+   214,
+   0,
+   169,
+   3,
+   "LATENT"
+  ],
+  [
+   640,
+   215,
+   0,
+   169,
+   4,
+   "INT"
+  ],
+  [
+   645,
+   165,
+   0,
+   176,
+   0,
+   "MODEL"
+  ],
+  [
+   646,
+   166,
+   0,
+   177,
+   0,
+   "MODEL"
+  ]
+ ],
+ "groups": [
+  {
+   "title": "1 EINGABE",
+   "bounding": [
+    -20,
+    -60,
+    1640,
+    560
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "title": "2 AUGE PLATZIEREN",
+   "bounding": [
+    420,
+    510,
+    1200,
+    380
+   ],
+   "color": "#8A8",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "title": "3 ERGEBNIS",
+   "bounding": [
+    1620,
+    -60,
+    660,
+    640
+   ],
+   "color": "#b06634",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "title": "INTERN (nicht anfassen)",
+   "bounding": [
+    0,
+    1000,
+    2000,
+    360
+   ],
+   "color": "#444",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6,
+   "offset": [
+    600,
+    -200
+   ]
+  }
+ },
+ "version": 0.4
+}

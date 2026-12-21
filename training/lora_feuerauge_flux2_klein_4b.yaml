@@ -1,0 +1,64 @@
+# Geplante Config fuer das Ostris AI Toolkit (noch nicht getestet)
+# Basis: config/examples/train_lora_flux_24gb.yaml, angepasst auf FLUX.2 Klein Base 4B
+---
+job: extension
+config:
+  name: "feuerauge_flux2_klein_4b_v1"
+  process:
+    - type: 'sd_trainer'
+      training_folder: "output"
+      device: cuda:0
+      trigger_word: "feuerauge"
+      network:
+        type: "lora"
+        linear: 16
+        linear_alpha: 16
+      save:
+        dtype: float16
+        save_every: 250
+        max_step_saves_to_keep: 4
+        push_to_hub: false
+      datasets:
+        # Bilder + gleichnamige .txt-Captions, siehe ../dataset/README.md
+        - folder_path: "/pfad/zum/dataset"
+          caption_ext: "txt"
+          caption_dropout_rate: 0.05
+          shuffle_tokens: false
+          cache_latents_to_disk: true
+          resolution: [ 512, 768, 1024 ]
+      train:
+        batch_size: 1
+        steps: 2000
+        gradient_accumulation_steps: 1
+        train_unet: true
+        train_text_encoder: false
+        gradient_checkpointing: true
+        noise_scheduler: "flowmatch"
+        optimizer: "adamw8bit"
+        lr: 1e-4
+        ema_config:
+          use_ema: true
+          ema_decay: 0.99
+        dtype: bf16
+      model:
+        name_or_path: "black-forest-labs/FLUX.2-klein-base-4B"
+        arch: "flux2_klein_4b"
+        quantize: true
+      sample:
+        sampler: "flowmatch"
+        sample_every: 250
+        width: 1024
+        height: 1024
+        prompts:
+          - "[trigger], a giant eye made of fire with a glowing green vertical slit pupil on the back wall of an empty room, a small figure standing on the floor"
+          - "[trigger], a giant fire eye floating above a dark forest at night, warm fog and light rays"
+          - "[trigger], close-up of a fire eye, its edge dissolving into fine circuit lines and warm haze"
+          - "an empty room with a small figure, no eye"
+        neg: ""
+        seed: 42
+        walk_seed: true
+        guidance_scale: 4
+        sample_steps: 20
+meta:
+  name: "[name]"
+  version: '1.0'
